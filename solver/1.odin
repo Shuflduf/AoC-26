@@ -1,7 +1,6 @@
 package solver
 
 import "core:fmt"
-import "core:os"
 import "core:slice"
 import "core:strconv"
 import "core:strings"
@@ -12,13 +11,11 @@ Entry :: struct {
 }
 
 run_1 :: proc() {
-	data, ok := os.read_entire_file("inputs/1.txt", context.allocator)
-	defer delete(data)
+	iter := get_input(1)
 
 	counts := make(map[int]int)
 	defer delete(counts)
 
-	iter := string(data)
 	for line in strings.split_lines_iterator(&iter) {
 		id, _ := strconv.parse_int(line, 10)
 		counts[id] += 1

@@ -1,6 +1,6 @@
 #+feature dynamic-literals
 
-package aoc_26
+package main
 
 import "core:fmt"
 import "core:os"
