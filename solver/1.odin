@@ -1,4 +1,4 @@
-package main
+package solver
 
 import "core:fmt"
 import "core:os"
@@ -11,7 +11,7 @@ Entry :: struct {
 	count: int,
 }
 
-main :: proc() {
+run_1 :: proc() {
 	data, ok := os.read_entire_file("inputs/1.txt", context.allocator)
 	defer delete(data)
 

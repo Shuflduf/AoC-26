@@ -1,0 +1,32 @@
+#+feature dynamic-literals
+
+package aoc_26
+
+import "core:fmt"
+import "core:os"
+import "core:strconv"
+import "solver"
+
+main :: proc() {
+	if len(os.args) < 2 {
+		fmt.println("Requires 1 argument")
+		return
+	}
+	id, ok := strconv.parse_int(os.args[1])
+	if !ok {
+		fmt.println("Failed to parse argument")
+		return
+	}
+
+	solvers := map[int](proc()) {
+		1 = solver.run_1,
+	}
+	defer delete(solvers)
+
+	if fn, ok := solvers[id]; ok {
+		fn()
+	} else {
+		fmt.println("Solver doesn't exist")
+		return
+	}
+}
