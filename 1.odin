@@ -11,7 +11,6 @@ Entry :: struct {
 	count: int,
 }
 
-
 main :: proc() {
 	data, ok := os.read_entire_file("inputs/1.txt", context.allocator)
 	defer delete(data)
@@ -35,9 +34,10 @@ main :: proc() {
 		return a.count > b.count
 	})
 
+	l := len(entries)
 	upper_product := entries[0].id * entries[1].id * entries[2].id
-	lower_product :=
-		entries[len(entries) - 1].id * entries[len(entries) - 2].id * entries[len(entries) - 3].id
+	lower_product := entries[l - 1].id * entries[l - 2].id * entries[l - 3].id
+
 	fmt.println("Answer 1: ", upper_product)
 	fmt.println("Answer 2: ", lower_product)
 }
