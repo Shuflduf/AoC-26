@@ -5,12 +5,12 @@ import "core:slice"
 import "core:strconv"
 import "core:strings"
 
-Entry :: struct {
-	id:    int,
-	count: int,
-}
-
 run_1 :: proc() {
+	Entry :: struct {
+		id:    int,
+		count: int,
+	}
+
 	iter, data := get_input(1)
 	defer delete(data)
 
@@ -34,9 +34,9 @@ run_1 :: proc() {
 	})
 
 	l := len(entries)
-	upper_product := entries[0].id * entries[1].id * entries[2].id
-	lower_product := entries[l - 1].id * entries[l - 2].id * entries[l - 3].id
+	part_1 := entries[0].id * entries[1].id * entries[2].id
+	part_2 := entries[l - 1].id * entries[l - 2].id * entries[l - 3].id
 
-	fmt.println("Answer 1:", upper_product)
-	fmt.println("Answer 2:", lower_product)
+	fmt.println("Part 1:", part_1)
+	fmt.println("Part 2:", part_2)
 }
