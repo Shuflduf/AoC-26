@@ -11,7 +11,8 @@ Entry :: struct {
 }
 
 run_1 :: proc() {
-	iter := get_input(1)
+	iter, data := get_input(1)
+	defer delete(data)
 
 	counts := make(map[int]int)
 	defer delete(counts)
@@ -23,6 +24,7 @@ run_1 :: proc() {
 
 	entries := make([dynamic]Entry)
 	defer delete(entries)
+
 	for id, count in counts {
 		append(&entries, Entry{id, count})
 	}
@@ -35,6 +37,6 @@ run_1 :: proc() {
 	upper_product := entries[0].id * entries[1].id * entries[2].id
 	lower_product := entries[l - 1].id * entries[l - 2].id * entries[l - 3].id
 
-	fmt.println("Answer 1: ", upper_product)
-	fmt.println("Answer 2: ", lower_product)
+	fmt.println("Answer 1:", upper_product)
+	fmt.println("Answer 2:", lower_product)
 }
