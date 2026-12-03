@@ -55,6 +55,7 @@ run_4_2024 :: proc() {
 
 
 	word_search, raw := get_input(4_2024)
+	defer delete(raw)
 
 	lines := make([dynamic]string)
 

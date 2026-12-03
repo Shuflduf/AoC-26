@@ -21,7 +21,9 @@ main :: proc() {
 	solvers := map[int]proc() {
 		1      = solver.run_1,
 		2      = solver.run_2,
+		3      = solver.run_3,
 		4_2024 = solver.run_4_2024,
+		5_2024 = solver.run_5_2024,
 	}
 	defer delete(solvers)
 
