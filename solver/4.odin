@@ -7,44 +7,25 @@ import "core:strings"
 run_4 :: proc() {
 
 	min_period :: proc(s: []u8) -> int {
-		n := len(s)
+		outer: for i in 1 ..= len(s) {
+			instructions := make([dynamic]u8, i)
+			defer delete(instructions)
 
-		known_pos := make([dynamic]int, 0, 1024)
-		defer delete(known_pos)
-		known_col := make([dynamic]u8, 0, 1024)
-		defer delete(known_col)
-
-		for i in 0 ..< n {
-			if s[i] != '?' {
-				append(&known_pos, i)
-				append(&known_col, s[i])
-			}
-		}
-
-		seen := make([]u8, n)
-		defer delete(seen)
-		stamp := make([]int, n)
-		defer delete(stamp)
-
-		m := len(known_pos)
-		for p in 1 ..= n {
-			ok := true
-			for k in 0 ..< m {
-				r := known_pos[k] % p
-				c := known_col[k]
-				if stamp[r] != p {
-					stamp[r] = p
-					seen[r] = c
-				} else if seen[r] != c {
-					ok = false
-					break
+			for char_i in 0 ..< len(s) {
+				char := s[char_i]
+				if char == '?' do continue
+				inst_i := char_i % i
+				if instructions[inst_i] == 0 {
+					instructions[inst_i] = char
+				} else if instructions[inst_i] != char {
+					continue outer
 				}
 			}
-			if ok do return p
+			return i
 		}
-
-		return n
+		return len(s)
 	}
+
 	iter, data := get_input(4)
 	defer delete(data)
 
